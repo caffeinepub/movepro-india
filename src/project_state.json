@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "Create a professional single-page website structure for the Packers and Movers business \"MovePro India\", including hero, services, why-choose-us, and testimonials sections with a trustworthy tone.",
+  "architectural_notes": [
+    "Use brand name: MovePro India"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-create-a-single-page-marketing-website-for-the-packers-and-movers-business-named-aapka-brand-name-with-a-professional-trustworthy-helpful-tone-and-clear-section-structure",
+      "title": "Create a single-page marketing website for the Packers and Movers business named \"[Aapka Brand Name]\" with a professional, trustworthy, helpful tone and clear section structure.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-hero-section-with-a-catchy-headline-supporting-subheadline-and-a-primary-cta-button-labeled-exactly-get-a-free-quote",
+      "title": "Implement the Hero section with a catchy headline, supporting subheadline, and a primary CTA button labeled exactly \"Get a Free Quote\".",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-services-section-that-explicitly-includes-the-three-services-local-shifting-office-relocation-and-vehicle-transport-each-with-a-short-description",
+      "title": "Implement a Services section that explicitly includes the three services: Local Shifting, Office Relocation, and Vehicle Transport, each with a short description.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-why-choose-us-section-highlighting-safety-24-7-support-and-no-hidden-charges-each-with-a-brief-supporting-sentence",
+      "title": "Implement a \"Why Choose Us\" section highlighting: Safety, 24/7 Support, and No Hidden Charges, each with a brief supporting sentence.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-trust-section-that-displays-customer-testimonials-at-least-3-with-customer-name-and-short-feedback-text-use-realistic-placeholder-data",
+      "title": "Implement a Trust section that displays customer testimonials (at least 3) with customer name and short feedback text (use realistic placeholder data).",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-one-cohesive-visual-theme-across-the-site-colors-typography-spacing-components-suitable-for-a-logistics-relocation-business-avoid-blue-and-purple-as-primary-brand-colors",
+      "title": "Apply one cohesive visual theme across the site (colors, typography, spacing, components) suitable for a logistics/relocation business; avoid blue and purple as primary brand colors.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-the-required-generated-images-as-static-assets-under-frontend-public-assets-generated-and-use-them-in-the-hero-and-section-cards-where-appropriate",
+      "title": "Add the required generated images as static assets under `frontend/public/assets/generated` and use them in the Hero and section cards where appropriate.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-replace-the-placeholder-brand-name-aapka-brand-name-with-movepro-india-everywhere-it-appears-in-the-ui-including-the-header-brand-button-and-footer-brand-heading-while-keeping-all-other-existing-copy-unchanged",
+      "title": "Replace the placeholder brand name \"[Aapka Brand Name]\" with \"MovePro India\" everywhere it appears in the UI, including the header brand button and footer brand heading, while keeping all other existing copy unchanged.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-html-document-title-to-include-the-brand-name-movepro-india-and-reflect-that-the-page-is-a-packers-movers-landing-page",
+      "title": "Update the HTML document <title> to include the brand name \"MovePro India\" and reflect that the page is a Packers & Movers landing page.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Draft professional website structure for Packers & Movers business: Hero with headline + 'Get a Free Quote' CTA, Services (Local Shifting, Office Relocation, Vehicle Transport), Why Choose Us (Safety, 24/7 Support, No Hidden Charges), and Trust/Testimonial section.",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "MovePro India",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

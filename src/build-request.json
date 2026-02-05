@@ -1,0 +1,53 @@
+{
+  "kind": "build_request",
+  "title": "Update site branding to MovePro India",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-8",
+      "text": "Replace the placeholder brand name \"[Aapka Brand Name]\" with \"MovePro India\" everywhere it appears in the UI, including the header brand button and footer brand heading, while keeping all other existing copy unchanged.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Brand Name - MovePro India"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The SiteHeader brand label displays \"MovePro India\" instead of \"[Aapka Brand Name]\".",
+        "The SiteFooter brand heading displays \"MovePro India\" instead of \"[Aapka Brand Name]\".",
+        "No other user-facing text is changed unintentionally."
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Update the HTML document <title> to include the brand name \"MovePro India\" and reflect that the page is a Packers & Movers landing page.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Brand Name - MovePro India"
+        ]
+      },
+      "acceptanceCriteria": [
+        "`frontend/index.html` `<title>` mentions \"MovePro India\".",
+        "The site loads with the updated title visible in the browser tab."
+      ]
+    }
+  ],
+  "constraints": [
+    "Frontend files under `frontend/src/hooks/useInternetIdentity.ts`, `frontend/src/hooks/useInternetIdentity.tsx`, `frontend/src/hooks/useActor.ts`, `frontend/src/main.tsx`, and `frontend/src/components/ui` must not be edited."
+  ],
+  "nonGoals": [
+    "Adding a backend or persistence for the quote form submission.",
+    "Changing the existing section structure (Hero, Services, Why Choose Us, Testimonials, Quote) beyond brand-name and title updates."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

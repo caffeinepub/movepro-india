@@ -1,0 +1,27 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-05T18:56:22.607Z",
+  "summary": "REQ-9 is implemented by updating the document title in frontend/index.html. REQ-8 is implemented for the explicitly mentioned header brand button and footer brand heading, but the diff does not provide enough evidence to confirm the placeholder brand name was replaced everywhere else it may appear in the UI.",
+  "missing_requirements": [
+    {
+      "id": "REQ-8",
+      "requirement": "Replace the placeholder brand name \"[Aapka Brand Name]\" with \"MovePro India\" everywhere it appears in the UI (not just header/footer), while keeping all other existing copy unchanged.",
+      "reason": "The diff shows updates in SiteHeader and SiteFooter, but does not show other UI components where the placeholder might also appear; therefore the \"everywhere\" portion cannot be verified from the provided changes.",
+      "evidence": [
+        "frontend/src/components/landing/SiteHeader.tsx",
+        "frontend/src/components/landing/SiteFooter.tsx",
+        "frontend-file-summaries.txt (does not show actual code for other components)"
+      ]
+    }
+  ],
+  "hallucinated_features": [],
+  "confidence": 0.62,
+  "changed_files": [
+    "frontend-file-summaries.txt",
+    "frontend/index.html",
+    "frontend/src/components/landing/SiteFooter.tsx",
+    "frontend/src/components/landing/SiteHeader.tsx",
+    "project_state.json"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "frontend/src/index.css": "Global styles with warm logistics color palette (charcoal + amber/orange earth tones) using OKLCH, custom section utilities, and accessibility focus styles.",
+  "frontend/tailwind.config.js": "Extended Tailwind configuration with warm logistics theme colors, custom font stack, enhanced shadows, and fade-in animation.",
+  "frontend/src/App.tsx": "Main application component that composes the single-page landing layout with header, hero, services, why-choose-us, testimonials, quote sections, and footer.",
+  "frontend/src/components/landing/SiteHeader.tsx": "Fixed header with MovePro India brand name, smooth-scroll navigation, mobile menu toggle, and scroll-based background transition.",
+  "frontend/src/components/landing/HeroSection.tsx": "Hero section with headline, subheadline, CTA button that scrolls to quote form, and background image from generated assets.",
+  "frontend/src/components/landing/ServicesSection.tsx": "Services section displaying three service cards (Local Shifting, Office Relocation, Vehicle Transport) with icons from sprite and descriptions.",
+  "frontend/src/components/landing/WhyChooseUsSection.tsx": "Why Choose Us section with three trust features (Safety, 24/7 Support, No Hidden Charges) using trust icons sprite and accent background.",
+  "frontend/src/components/landing/TestimonialsSection.tsx": "Testimonials section displaying three customer reviews with names, feedback quotes, and locations in card layout.",
+  "frontend/src/components/landing/QuoteSection.tsx": "Quote request form section with input fields for contact info, locations, date, service type, and success confirmation message.",
+  "frontend/src/components/landing/Section.tsx": "Reusable section wrapper component providing consistent spacing, max-width, title/subtitle layout, and optional accent background variant.",
+  "frontend/src/components/landing/SiteFooter.tsx": "Footer with MovePro India brand info, quick navigation links, service area details, and attribution with caffeine.ai link.",
+  "frontend/src/hooks/useQueries.ts": "Empty queries file as backend has no methods; all data is static frontend content.",
+  "frontend/index.html": "HTML entry point with MovePro India Packers & Movers title and root div for React application."
+}

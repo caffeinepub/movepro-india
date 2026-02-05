@@ -1,0 +1,23 @@
+{
+  "backend/main.mo": "Empty Motoko actor with no backend logic.",
+  "feature_evidence.json": "Feature evidence report listing branding and title update requirements with associated files and components.",
+  "frontend-file-summaries.txt": "Plain-text summaries of all frontend files describing layout, components, and theme.",
+  "frontend/index.css": "Tailwind-based global styles defining OKLCH color variables, dark mode values, and base element rules.",
+  "frontend/index.html": "HTML entry point setting the MovePro India title and loading the React app root.",
+  "frontend/src/App.tsx": "Main app layout composing header, content sections, and footer.",
+  "frontend/src/components/landing/HeroSection.tsx": "Hero section with background image, headline, and smooth-scroll CTA button.",
+  "frontend/src/components/landing/QuoteSection.tsx": "Quote request form with local state, validation, and temporary success message.",
+  "frontend/src/components/landing/Section.tsx": "Reusable section wrapper providing spacing, titles, and optional accent background.",
+  "frontend/src/components/landing/ServicesSection.tsx": "Services grid showing three service cards with sprite-based icons.",
+  "frontend/src/components/landing/SiteFooter.tsx": "Footer with brand info, quick navigation links, service area text, and attribution.",
+  "frontend/src/components/landing/SiteHeader.tsx": "Fixed header with brand button, scroll-based style change, nav links, and mobile menu.",
+  "frontend/src/components/landing/TestimonialsSection.tsx": "Renders a testimonials section displaying three customer reviews with names, locations, and quotes.",
+  "frontend/src/components/landing/WhyChooseUsSection.tsx": "Displays three feature cards explaining safety, 24/7 support, and transparent pricing with themed icons.",
+  "frontend/src/hooks/useActor.ts": "Creates and manages a backend actor tied to the user’s Internet Identity, refreshing dependent queries on change.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Provides context and logic for managing Internet Identity authentication, login flow, and stored identities.",
+  "frontend/src/hooks/useQueries.ts": "Empty placeholder file exporting nothing, since the backend has no query methods.",
+  "frontend/src/index.css": "Defines Tailwind base styles, color variables, typography, and utility classes for the site theme.",
+  "frontend/src/main.tsx": "Initializes the app by mounting React, providing React Query and Internet Identity context providers.",
+  "frontend/tailwind.config.js": "Configures Tailwind theme extensions, color tokens, fonts, animations, and plugins.",
+  "project_state.json": "Stores project metadata, feature requirements, and architectural notes for the MovePro India website."
+}

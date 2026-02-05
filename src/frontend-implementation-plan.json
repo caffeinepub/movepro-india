@@ -1,0 +1,43 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Update branding text to MovePro India and adjust document title",
+  "requirements": [
+    {
+      "id": "REQ-8",
+      "summary": "Replace all UI occurrences of the placeholder brand name \"[Aapka Brand Name]\" with \"MovePro India\" in header and footer without changing other copy.",
+      "acceptanceCriteria": [
+        "The SiteHeader brand label displays \"MovePro India\" instead of \"[Aapka Brand Name]\".",
+        "The SiteFooter brand heading displays \"MovePro India\" instead of \"[Aapka Brand Name]\".",
+        "No other user-facing text is changed unintentionally."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/landing/SiteHeader.tsx",
+          "operation": "modify",
+          "description": "Update the header brand button label text from \"[Aapka Brand Name]\" to \"MovePro India\"; keep all other navigation labels and behaviors unchanged."
+        },
+        {
+          "path": "frontend/src/components/landing/SiteFooter.tsx",
+          "operation": "modify",
+          "description": "Update the footer brand heading text from \"[Aapka Brand Name]\" to \"MovePro India\"; keep all other footer copy, links, and layout unchanged."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Update the HTML document title to mention MovePro India and indicate it is a Packers & Movers landing page.",
+      "acceptanceCriteria": [
+        "`frontend/index.html` `<title>` mentions \"MovePro India\".",
+        "The site loads with the updated title visible in the browser tab."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Replace the existing <title> text with a MovePro India Packers & Movers landing page title (must include \"MovePro India\" and indicate it is a Packers & Movers landing page)."
+        }
+      ]
+    }
+  ]
+}
