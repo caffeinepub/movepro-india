@@ -1,27 +1,79 @@
 {
   "kind": "spec_vs_diff_report",
   "version": "1.0",
-  "generatedAt": "2026-02-05T18:56:22.607Z",
-  "summary": "REQ-9 is implemented by updating the document title in frontend/index.html. REQ-8 is implemented for the explicitly mentioned header brand button and footer brand heading, but the diff does not provide enough evidence to confirm the placeholder brand name was replaced everywhere else it may appear in the UI.",
+  "generatedAt": "2026-02-07T16:15:22.193Z",
+  "summary": "The diff adds a Motoko backend and wires the frontend quote form to call it via React Query, but it does not implement the required backend API shape (`submitQuoteRequest` with the specified fields), does not show stable persistence across upgrades, does not implement the required admin listing API with limit/offset, and it modifies an explicitly immutable hook file (`useActor.ts`). It also introduces unrequested access-control/secret-token mechanisms and extra files that conflict with the “single Motoko actor with all logic in backend/main.mo” constraint.",
   "missing_requirements": [
     {
-      "id": "REQ-8",
-      "requirement": "Replace the placeholder brand name \"[Aapka Brand Name]\" with \"MovePro India\" everywhere it appears in the UI (not just header/footer), while keeping all other existing copy unchanged.",
-      "reason": "The diff shows updates in SiteHeader and SiteFooter, but does not show other UI components where the placeholder might also appear; therefore the \"everywhere\" portion cannot be verified from the provided changes.",
+      "id": "REQ-10",
+      "requirement": "Expose `submitQuoteRequest` in `backend/main.mo` that accepts the landing quote form fields (name, phone, optional email, movingFrom, movingTo, date, serviceType), validates input, persists requests in stable storage across upgrades, and returns a success response with unique request id (optionally timestamp).",
+      "reason": "The backend method is named `requestQuote` and accepts different (childcare-related) fields; no stable variables/upgrade hooks are shown; no explicit validation of required fields/non-empty or structured error result is shown; return type is a bare `Nat` (no success/error variant and no timestamp).",
       "evidence": [
-        "frontend/src/components/landing/SiteHeader.tsx",
-        "frontend/src/components/landing/SiteFooter.tsx",
-        "frontend-file-summaries.txt (does not show actual code for other components)"
+        "backend/main.mo (defines `requestQuote(childName, parentsNames, address, preferredHours, telephone, email, message) : async Nat`)",
+        "backend/main.mo (uses `var nextId`, `let quoteRequests = Map.empty` with no `stable var` / upgrade hooks shown)",
+        "frontend/src/hooks/useQueries.ts (comments that backend expects childcare-related fields and maps logistics data accordingly)"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "requirement": "Provide an admin/debug read API (e.g., `listQuoteRequests`) as a query method returning stored requests including ids and timestamps, with a simple limit (optionally offset).",
+      "reason": "The backend provides `getQuoteRequests()` returning all values as an unbounded array and `getQuoteRequest(id)`; there is no limit/offset support and no timestamp field in stored records.",
+      "evidence": [
+        "backend/main.mo (public query `getQuoteRequests() : async [QuoteRequest]` returns `quoteRequests.values().toArray()`)",
+        "backend/main.mo (QuoteRequest type has `id`, `childName`, `parentsNames`, `address`, `preferredHours`, `telephone`, `email`, `message` but no timestamp)"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "requirement": "Do not modify immutable hook files (`frontend/src/hooks/useActor.ts` and `frontend/src/hooks/useInternetIdentity.ts[x]`).",
+      "reason": "`frontend/src/hooks/useActor.ts` is modified to add secret-token access control initialization and new imports.",
+      "evidence": [
+        "frontend/src/hooks/useActor.ts (modified; imports `getSecretParameter` and calls `actor._initializeAccessControlWithSecret(adminToken)`) "
       ]
     }
   ],
-  "hallucinated_features": [],
-  "confidence": 0.62,
+  "hallucinated_features": [
+    {
+      "description": "Introduced a migration module and migration runner wiring (`backend/migration.mo` and `(with migration = Migration.run)`) despite the constraint that the backend must remain a single Motoko actor with all logic in `backend/main.mo`.",
+      "reason": "BuildRequest requires a single Motoko actor with all logic in `backend/main.mo`; adding a separate `backend/migration.mo` module and using it from the actor adds backend logic outside `backend/main.mo`.",
+      "evidence": [
+        "backend/migration.mo (new file defining migration data structures and `run`)",
+        "backend/main.mo (imports `Migration \"migration\"` and uses `(with migration = Migration.run)`)"
+      ]
+    },
+    {
+      "description": "Added secret-token based access control initialization in the frontend actor creation path (`caffeineAdminToken` URL parameter and `_initializeAccessControlWithSecret`).",
+      "reason": "BuildRequest only allows access control based on Internet Computer principals; it does not request (and constraints discourage) secret token URL/session mechanisms for admin access control.",
+      "evidence": [
+        "frontend/src/hooks/useActor.ts (reads `caffeineAdminToken` and calls `actor._initializeAccessControlWithSecret(adminToken)`)",
+        "frontend/src/utils/urlParams.ts (new utilities referencing persistence of admin tokens in sessionStorage and examples with `caffeineAdminToken`)"
+      ]
+    },
+    {
+      "description": "Added backend authorization mixins/modules (`authorization/MixinAuthorization` and `authorization/access-control`) and admin-only traps for reading quote requests.",
+      "reason": "Access control was optional; if added it should be principal-based. The diff adds a specific authorization framework and admin permissions not requested, and also relies on secret initialization (as evidenced by frontend changes).",
+      "evidence": [
+        "backend/main.mo (imports `authorization/MixinAuthorization` and `authorization/access-control`, includes mixin, checks `#admin` permission, traps unauthorized)"
+      ]
+    },
+    {
+      "description": "Implemented a different domain data model for quote requests (childcare-related fields) and mapped logistics form data into those fields on the frontend.",
+      "reason": "The requested quote form fields are logistics-specific (movingFrom/movingTo/serviceType/etc.). The diff implements a mismatched schema and a mapping workaround that was not requested.",
+      "evidence": [
+        "backend/main.mo (QuoteRequest fields: `childName`, `parentsNames`, `address`, `preferredHours`, `telephone`, `message`)",
+        "frontend/src/hooks/useQueries.ts (comment: backend expects childcare-related fields; maps logistics fields accordingly)"
+      ]
+    }
+  ],
+  "confidence": 0.78,
   "changed_files": [
+    "backend/main.mo",
+    "backend/migration.mo",
     "frontend-file-summaries.txt",
-    "frontend/index.html",
-    "frontend/src/components/landing/SiteFooter.tsx",
-    "frontend/src/components/landing/SiteHeader.tsx",
+    "frontend/src/components/landing/QuoteSection.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/utils/urlParams.ts",
     "project_state.json"
   ]
 }

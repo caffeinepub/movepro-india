@@ -1,41 +1,42 @@
 {
   "kind": "implementation_plan",
   "version": "1.0",
-  "title": "Update branding text to MovePro India and adjust document title",
+  "title": "Connect landing page quote form to backend via React Query",
   "requirements": [
     {
-      "id": "REQ-8",
-      "summary": "Replace all UI occurrences of the placeholder brand name \"[Aapka Brand Name]\" with \"MovePro India\" in header and footer without changing other copy.",
+      "id": "REQ-12",
+      "summary": "Wire the landing page quote form to submit to the canister and reflect success/error states in the UI.",
       "acceptanceCriteria": [
-        "The SiteHeader brand label displays \"MovePro India\" instead of \"[Aapka Brand Name]\".",
-        "The SiteFooter brand heading displays \"MovePro India\" instead of \"[Aapka Brand Name]\".",
-        "No other user-facing text is changed unintentionally."
+        "Submitting the quote form triggers a backend call and only shows the success UI after the backend responds successfully.",
+        "If the backend returns an error, the UI shows a clear error message and does not reset the form.",
+        "The existing form fields and user-facing copy remain in English and are not removed."
       ],
       "file_operations": [
         {
-          "path": "frontend/src/components/landing/SiteHeader.tsx",
+          "path": "frontend/src/components/landing/QuoteSection.tsx",
           "operation": "modify",
-          "description": "Update the header brand button label text from \"[Aapka Brand Name]\" to \"MovePro India\"; keep all other navigation labels and behaviors unchanged."
-        },
-        {
-          "path": "frontend/src/components/landing/SiteFooter.tsx",
-          "operation": "modify",
-          "description": "Update the footer brand heading text from \"[Aapka Brand Name]\" to \"MovePro India\"; keep all other footer copy, links, and layout unchanged."
+          "description": "Replace the local-only submit behavior with a React Query mutation call (from useQueries.ts) that uses the backend actor (via useActor()) to submit the quote request. Maintain the existing English copy/fields, and update UI flow to: disable/indicate loading while submitting, show a clear inline error message on failure without resetting form state, and only show the existing success UI after the backend confirms success (optionally displaying the returned request id). Uses core-infrastructure actor wiring already present in the app—verify the component's usage instructions before implementing."
         }
       ]
     },
     {
-      "id": "REQ-9",
-      "summary": "Update the HTML document title to mention MovePro India and indicate it is a Packers & Movers landing page.",
+      "id": "REQ-13",
+      "summary": "Add React Query hooks to submit quote requests (and optionally list them) using the existing backend actor from useActor().",
       "acceptanceCriteria": [
-        "`frontend/index.html` `<title>` mentions \"MovePro India\".",
-        "The site loads with the updated title visible in the browser tab."
+        "`frontend/src/hooks/useQueries.ts` exports a mutation hook used by `QuoteSection` to submit quote requests via the backend actor from `useActor()`.",
+        "The mutation exposes loading and error states that the UI can use.",
+        "No changes are made to immutable hook files (`frontend/src/hooks/useActor.ts` and `frontend/src/hooks/useInternetIdentity.ts[x]`)."
       ],
       "file_operations": [
         {
-          "path": "frontend/index.html",
+          "path": "frontend/src/hooks/useQueries.ts",
           "operation": "modify",
-          "description": "Replace the existing <title> text with a MovePro India Packers & Movers landing page title (must include \"MovePro India\" and indicate it is a Packers & Movers landing page)."
+          "description": "Implement and export a submit-quote React Query mutation hook (e.g., useSubmitQuoteRequestMutation) that pulls the actor from useActor(), calls the backend capability for submitting a quote request, and returns loading/error state for UI consumption. Optionally add a list query hook (e.g., useListQuoteRequestsQuery) if needed later, but do not introduce any new pages/routes. Leverage core-infrastructure actor connectivity already configured—verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/backend.d.ts",
+          "operation": "modify",
+          "description": "Update the frontend canister type definitions to include the new submit method required by the BuildRequest (submitQuoteRequest with fields: name, phone, email optional, movingFrom, movingTo, date, serviceType) and its success/error return shape so the new React Query hooks and QuoteSection compile cleanly against the generated actor typings. Verify the component's usage instructions before implementing."
         }
       ]
     }

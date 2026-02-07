@@ -2,39 +2,40 @@
   "kind": "feature_evidence_report",
   "features": [
     {
-      "featureId": "feature-replace-the-placeholder-brand-name-aapka-brand-name-with-movepro-india-everywhere-it-appears-in-the-ui-including-the-header-brand-button-and-footer-brand-heading-while-keeping-all-other-existing-copy-unchanged",
-      "featureTitle": "Replace the placeholder brand name \"[Aapka Brand Name]\" with \"MovePro India\" everywhere it appears in the UI, including the header brand button and footer brand heading, while keeping all other existing copy unchanged.",
+      "featureId": "feature-connect-the-frontend-quote-form-frontend-src-components-landing-quotesection-tsx-to-the-backend-so-submitting-the-form-calls-the-canister-api-instead-of-only-showing-a-local-success-message",
+      "featureTitle": "Connect the frontend quote form (`frontend/src/components/landing/QuoteSection.tsx`) to the backend so submitting the form calls the canister API instead of only showing a local success message.",
       "files": [
-        "frontend/src/components/landing/SiteFooter.tsx",
-        "frontend/src/components/landing/SiteHeader.tsx"
+        "frontend/src/components/landing/QuoteSection.tsx"
       ],
       "components": [
         "core-infrastructure@1.0.2",
         "shadcn-ui@1.0.0",
         "build-template-react@1.0.0",
         "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0"
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
       ],
       "testIds": [
-        "REQ-8"
+        "REQ-12"
       ],
       "confidence": "high"
     },
     {
-      "featureId": "feature-update-the-html-document-title-to-include-the-brand-name-movepro-india-and-reflect-that-the-page-is-a-packers-movers-landing-page",
-      "featureTitle": "Update the HTML document <title> to include the brand name \"MovePro India\" and reflect that the page is a Packers & Movers landing page.",
+      "featureId": "feature-add-react-query-hooks-for-backend-interactions-in-frontend-src-hooks-usequeries-ts-to-support-submitting-quote-requests-mutation-and-if-needed-listing-quote-requests-query",
+      "featureTitle": "Add React Query hooks for backend interactions in `frontend/src/hooks/useQueries.ts` to support submitting quote requests (mutation) and, if needed, listing quote requests (query).",
       "files": [
-        "frontend/index.html"
+        "frontend/src/hooks/useQueries.ts"
       ],
       "components": [
         "core-infrastructure@1.0.2",
         "shadcn-ui@1.0.0",
         "build-template-react@1.0.0",
         "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0"
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
       ],
       "testIds": [
-        "REQ-9"
+        "REQ-13"
       ],
       "confidence": "high"
     }

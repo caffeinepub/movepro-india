@@ -1,50 +1,92 @@
 {
   "kind": "build_request",
-  "title": "Update site branding to MovePro India",
+  "title": "Add Motoko backend to receive and store quote requests",
   "priority": "normal",
   "requirements": [
     {
-      "id": "REQ-8",
-      "text": "Replace the placeholder brand name \"[Aapka Brand Name]\" with \"MovePro India\" everywhere it appears in the UI, including the header brand button and footer brand heading, while keeping all other existing copy unchanged.",
-      "target": "frontend",
+      "id": "REQ-10",
+      "text": "Implement backend APIs in `backend/main.mo` to accept quote requests from the landing page quote form and persist them in stable storage.",
+      "target": "backend",
       "source": {
         "messageIds": [
-          "msg-4"
+          "msg-7"
         ],
         "quotes": [
-          "Brand Name - MovePro India"
+          "Backend chaiye"
         ]
       },
       "acceptanceCriteria": [
-        "The SiteHeader brand label displays \"MovePro India\" instead of \"[Aapka Brand Name]\".",
-        "The SiteFooter brand heading displays \"MovePro India\" instead of \"[Aapka Brand Name]\".",
-        "No other user-facing text is changed unintentionally."
+        "`backend/main.mo` is no longer an empty actor and exposes a `submitQuoteRequest` shared method that accepts the quote form fields: name, phone, email (optional), movingFrom, movingTo, date, and serviceType.",
+        "Submitted requests are persisted across canister upgrades using stable storage (stable variables and upgrade hooks as needed).",
+        "The submit method returns a success response that includes a unique request id (and optionally a created-at timestamp).",
+        "Basic server-side validation is enforced (e.g., required fields must be non-empty; reject clearly invalid payloads with an error variant/result)."
       ]
     },
     {
-      "id": "REQ-9",
-      "text": "Update the HTML document <title> to include the brand name \"MovePro India\" and reflect that the page is a Packers & Movers landing page.",
-      "target": "frontend",
+      "id": "REQ-11",
+      "text": "Implement backend APIs in `backend/main.mo` to allow reading stored quote requests for administrative/debug purposes.",
+      "target": "backend",
       "source": {
         "messageIds": [
-          "msg-4"
+          "msg-7"
         ],
         "quotes": [
-          "Brand Name - MovePro India"
+          "Backend chaiye"
         ]
       },
       "acceptanceCriteria": [
-        "`frontend/index.html` `<title>` mentions \"MovePro India\".",
-        "The site loads with the updated title visible in the browser tab."
+        "A query method (e.g., `listQuoteRequests`) returns a list of stored quote requests, including ids and timestamps.",
+        "The list method supports a simple limit (and optionally offset) to avoid returning unbounded data.",
+        "If access control is added, it must be based on Internet Computer principals (no third-party auth)."
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Connect the frontend quote form (`frontend/src/components/landing/QuoteSection.tsx`) to the backend so submitting the form calls the canister API instead of only showing a local success message.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-7"
+        ],
+        "quotes": [
+          "Backend chaiye"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Submitting the quote form triggers a backend call and only shows the success UI after the backend responds successfully.",
+        "If the backend returns an error, the UI shows a clear error message and does not reset the form.",
+        "The existing form fields and user-facing copy remain in English and are not removed."
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Add React Query hooks for backend interactions in `frontend/src/hooks/useQueries.ts` to support submitting quote requests (mutation) and, if needed, listing quote requests (query).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-7"
+        ],
+        "quotes": [
+          "Backend chaiye"
+        ]
+      },
+      "acceptanceCriteria": [
+        "`frontend/src/hooks/useQueries.ts` exports a mutation hook used by `QuoteSection` to submit quote requests via the backend actor from `useActor()`.",
+        "The mutation exposes loading and error states that the UI can use.",
+        "No changes are made to immutable hook files (`frontend/src/hooks/useActor.ts` and `frontend/src/hooks/useInternetIdentity.ts[x]`)."
       ]
     }
   ],
   "constraints": [
-    "Frontend files under `frontend/src/hooks/useInternetIdentity.ts`, `frontend/src/hooks/useInternetIdentity.tsx`, `frontend/src/hooks/useActor.ts`, `frontend/src/main.tsx`, and `frontend/src/components/ui` must not be edited."
+    "Backend must remain a single Motoko actor with all logic in `backend/main.mo`.",
+    "Do not introduce external databases or third-party services (store data in canister stable memory).",
+    "Do not modify any files under `frontend/src/components/ui` or the paths listed as immutable in SYSTEM_CONTEXT.",
+    "Use English for any user-facing text."
   ],
   "nonGoals": [
-    "Adding a backend or persistence for the quote form submission.",
-    "Changing the existing section structure (Hero, Services, Why Choose Us, Testimonials, Quote) beyond brand-name and title updates."
+    "Sending emails/SMS/WhatsApp notifications for quote requests.",
+    "Adding third-party authentication providers (only Internet Identity is allowed).",
+    "Building a multi-canister or microservices backend."
   ],
   "imageRequirements": {
     "required": [],

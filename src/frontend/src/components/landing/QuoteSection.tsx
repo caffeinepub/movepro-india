@@ -1,6 +1,7 @@
 import { Section } from './Section';
 import { useState } from 'react';
-import { CheckCircle2 } from 'lucide-react';
+import { CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
+import { useSubmitQuoteRequestMutation } from '../../hooks/useQueries';
 
 export function QuoteSection() {
   const [formData, setFormData] = useState({
@@ -12,25 +13,18 @@ export function QuoteSection() {
     date: '',
     serviceType: 'local-shifting'
   });
-  const [isSubmitted, setIsSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const submitMutation = useSubmitQuoteRequestMutation();
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // In a real application, this would send data to a backend
-    // For now, we'll just show a success message
-    setIsSubmitted(true);
-    setTimeout(() => {
-      setIsSubmitted(false);
-      setFormData({
-        name: '',
-        phone: '',
-        email: '',
-        movingFrom: '',
-        movingTo: '',
-        date: '',
-        serviceType: 'local-shifting'
-      });
-    }, 5000);
+    
+    try {
+      const requestId = await submitMutation.mutateAsync(formData);
+      console.log('Quote request submitted with ID:', requestId);
+    } catch (error) {
+      console.error('Failed to submit quote request:', error);
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
@@ -38,6 +32,19 @@ export function QuoteSection() {
       ...formData,
       [e.target.name]: e.target.value
     });
+  };
+
+  const resetForm = () => {
+    setFormData({
+      name: '',
+      phone: '',
+      email: '',
+      movingFrom: '',
+      movingTo: '',
+      date: '',
+      serviceType: 'local-shifting'
+    });
+    submitMutation.reset();
   };
 
   return (
@@ -48,16 +55,36 @@ export function QuoteSection() {
       variant="accent"
     >
       <div className="max-w-2xl mx-auto">
-        {isSubmitted ? (
+        {submitMutation.isSuccess ? (
           <div className="bg-background rounded-lg p-12 shadow-soft text-center animate-fade-in">
             <CheckCircle2 className="w-16 h-16 text-primary mx-auto mb-4" />
             <h3 className="text-2xl font-bold text-foreground mb-2">Thank You!</h3>
-            <p className="text-muted-foreground">
+            <p className="text-muted-foreground mb-6">
               We've received your quote request. Our team will contact you shortly with a detailed estimate.
             </p>
+            <button
+              onClick={resetForm}
+              className="bg-primary text-primary-foreground px-6 py-2 rounded-lg font-medium hover:bg-primary/90 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            >
+              Submit Another Request
+            </button>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="bg-background rounded-lg p-8 shadow-soft border border-border">
+            {submitMutation.isError && (
+              <div className="mb-6 p-4 bg-destructive/10 border border-destructive/20 rounded-lg flex items-start gap-3 animate-fade-in">
+                <AlertCircle className="w-5 h-5 text-destructive flex-shrink-0 mt-0.5" />
+                <div className="flex-1">
+                  <h4 className="font-semibold text-destructive mb-1">Submission Failed</h4>
+                  <p className="text-sm text-destructive/90">
+                    {submitMutation.error instanceof Error 
+                      ? submitMutation.error.message 
+                      : 'Unable to submit your quote request. Please try again.'}
+                  </p>
+                </div>
+              </div>
+            )}
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
                 <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">
@@ -70,7 +97,8 @@ export function QuoteSection() {
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 rounded-md border border-input bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+                  disabled={submitMutation.isPending}
+                  className="w-full px-4 py-3 rounded-md border border-input bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                   placeholder="Enter your name"
                 />
               </div>
@@ -86,7 +114,8 @@ export function QuoteSection() {
                   value={formData.phone}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 rounded-md border border-input bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+                  disabled={submitMutation.isPending}
+                  className="w-full px-4 py-3 rounded-md border border-input bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                   placeholder="Enter your phone"
                 />
               </div>
@@ -101,7 +130,8 @@ export function QuoteSection() {
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-md border border-input bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+                  disabled={submitMutation.isPending}
+                  className="w-full px-4 py-3 rounded-md border border-input bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                   placeholder="Enter your email"
                 />
               </div>
@@ -117,7 +147,8 @@ export function QuoteSection() {
                   value={formData.movingFrom}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 rounded-md border border-input bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+                  disabled={submitMutation.isPending}
+                  className="w-full px-4 py-3 rounded-md border border-input bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                   placeholder="Current location"
                 />
               </div>
@@ -133,7 +164,8 @@ export function QuoteSection() {
                   value={formData.movingTo}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 rounded-md border border-input bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+                  disabled={submitMutation.isPending}
+                  className="w-full px-4 py-3 rounded-md border border-input bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                   placeholder="Destination"
                 />
               </div>
@@ -149,7 +181,8 @@ export function QuoteSection() {
                   value={formData.date}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 rounded-md border border-input bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+                  disabled={submitMutation.isPending}
+                  className="w-full px-4 py-3 rounded-md border border-input bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                 />
               </div>
 
@@ -163,7 +196,8 @@ export function QuoteSection() {
                   value={formData.serviceType}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 rounded-md border border-input bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+                  disabled={submitMutation.isPending}
+                  className="w-full px-4 py-3 rounded-md border border-input bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <option value="local-shifting">Local Shifting</option>
                   <option value="office-relocation">Office Relocation</option>
@@ -174,9 +208,17 @@ export function QuoteSection() {
 
             <button
               type="submit"
-              className="w-full mt-8 bg-primary text-primary-foreground px-8 py-4 rounded-lg text-lg font-semibold hover:bg-primary/90 transition-all duration-300 shadow-soft hover:shadow-soft-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              disabled={submitMutation.isPending}
+              className="w-full mt-8 bg-primary text-primary-foreground px-8 py-4 rounded-lg text-lg font-semibold hover:bg-primary/90 transition-all duration-300 shadow-soft hover:shadow-soft-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
-              Submit Quote Request
+              {submitMutation.isPending ? (
+                <>
+                  <Loader2 className="w-5 h-5 animate-spin" />
+                  Submitting...
+                </>
+              ) : (
+                'Submit Quote Request'
+              )}
             </button>
           </form>
         )}

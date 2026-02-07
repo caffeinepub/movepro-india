@@ -1,50 +1,73 @@
 {
   "kind": "coverage_report",
   "version": "1.0",
-  "generatedAt": "2026-02-05T18:56:22.611Z",
+  "generatedAt": "2026-02-07T16:15:22.196Z",
   "sources": {
     "buildRequest": true,
     "implementationPlan": true
   },
   "requirements": {
-    "total": 2,
+    "total": 4,
     "implemented": 2,
     "items": [
       {
-        "id": "REQ-8",
-        "summary": "Replace the placeholder brand name \"[Aapka Brand Name]\" with \"MovePro India\" everywhere it appears in the UI, including the header brand button and footer brand heading, while keeping all other existing copy unchanged.",
+        "id": "REQ-10",
+        "summary": "Implement backend APIs in `backend/main.mo` to accept quote requests from the landing page quote form and persist them in stable storage.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-11",
+        "summary": "Implement backend APIs in `backend/main.mo` to allow reading stored quote requests for administrative/debug purposes.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-12",
+        "summary": "Connect the frontend quote form (`frontend/src/components/landing/QuoteSection.tsx`) to the backend so submitting the form calls the canister API instead of only showing a local success message.",
         "status": "implemented",
         "plannedFiles": [
-          "frontend/src/components/landing/SiteHeader.tsx",
-          "frontend/src/components/landing/SiteFooter.tsx"
+          "frontend/src/components/landing/QuoteSection.tsx"
         ],
         "matchedFiles": [
-          "frontend/src/components/landing/SiteHeader.tsx",
-          "frontend/src/components/landing/SiteFooter.tsx"
+          "frontend/src/components/landing/QuoteSection.tsx"
         ]
       },
       {
-        "id": "REQ-9",
-        "summary": "Update the HTML document <title> to include the brand name \"MovePro India\" and reflect that the page is a Packers & Movers landing page.",
+        "id": "REQ-13",
+        "summary": "Add React Query hooks for backend interactions in `frontend/src/hooks/useQueries.ts` to support submitting quote requests (mutation) and, if needed, listing quote requests (query).",
         "status": "implemented",
         "plannedFiles": [
-          "frontend/index.html"
+          "frontend/src/hooks/useQueries.ts",
+          "frontend/src/backend.d.ts"
         ],
         "matchedFiles": [
-          "frontend/index.html"
+          "frontend/src/hooks/useQueries.ts",
+          "frontend/src/backend.d.ts"
         ]
       }
     ]
   },
   "changedFiles": [
+    "backend/authorization/MixinAuthorization.mo",
+    "backend/authorization/access-control.mo",
+    "backend/main.mo",
+    "backend/migration.mo",
     "build-request.json",
-    "build-template/README.md",
+    "caffeine.lock.json",
     "feature_evidence.json",
     "frontend-file-summaries.txt",
     "frontend-implementation-plan.json",
-    "frontend/index.html",
-    "frontend/src/components/landing/SiteFooter.tsx",
-    "frontend/src/components/landing/SiteHeader.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/landing/QuoteSection.tsx",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/utils/urlParams.ts",
     "project_state.json",
     "scratch/component-selection.json",
     "spec.md",
